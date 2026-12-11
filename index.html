@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>براعم نور</title>
+<meta name="theme-color" content="#FFE9A8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="براعم نور">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== HOME ===================== -->
+<div class="screen" id="scr-home">
+  <div class="sky">
+    <img class="cloud c1" src="img/2601.png" alt="">
+    <img class="cloud c2" src="img/2601.png" alt="">
+    <img class="sun" src="img/1f31e.png" alt="">
+  </div>
+
+  <header class="home-head">
+    <div class="logo">
+      <img src="img/1f331.png" class="sprout" alt="">
+      <h1>براعم نور</h1>
+    </div>
+    <div class="sub">يلا نتعلم ونلعب سوا!</div>
+  </header>
+
+  <div class="stars-bar" id="stars-bar">
+    <img src="img/2b50.png" class="ic-s" alt=""> نجومك: <span id="home-stars">0</span> نجمة — أحسنت يا بطل! <img src="img/2b50.png" class="ic-s" alt="">
+  </div>
+
+  <div class="tiles">
+    <button class="tile quran" id="tile-quran">
+      <img class="em" src="img/1f4d6.png" alt="">
+      <div class="t">احفظ القرآن</div>
+      <div class="play-badge"><img src="img/25b6.png" class="ic-s" alt=""> ابدأ الحفظ</div>
+    </button>
+    <button class="tile letters soon-tile">
+      <div class="soon">قريباً</div>
+      <img class="em" src="img/1f524.png" alt="">
+      <div class="t">حروفي وأرقامي</div>
+    </button>
+    <button class="tile prayer soon-tile">
+      <div class="soon">قريباً</div>
+      <img class="em" src="img/1f54c.png" alt="">
+      <div class="t">صلاتي وأذكاري</div>
+    </button>
+    <button class="tile stories soon-tile">
+      <div class="soon">قريباً</div>
+      <img class="em" src="img/1f319.png" alt="">
+      <div class="t">قصص قبل النوم</div>
+    </button>
+  </div>
+
+  <footer class="home-foot">براعم نور · مجاني للأطفال <img src="img/1f49b.png" class="ic-xs" alt="">
+    <details id="install-guide"><summary>تثبيت على الآيفون</summary><p>افتح الصفحة في سفاري، واضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية». لو ظهر «فتح كتطبيق ويب» فعّله واضغط «إضافة».</p></details>
+    <details><summary>المصادر والحقوق</summary><p>نص القرآن: <a href="https://tanzil.net/">مشروع تنزيل</a> (<a href="licenses/tanzil.txt">الترخيص</a>). الأيقونات: <a href="https://twemoji.twitter.com/">Twemoji</a> (<a href="licenses/twemoji.txt">CC BY 4.0</a>). الخطوط: <a href="licenses/baloo.txt">Baloo Bhaijaan 2</a> و<a href="licenses/amiri.txt">Amiri Quran</a>.</p></details>
+  </footer>
+</div>
+
+<!-- ===================== SURAH LIST ===================== -->
+<div class="screen hid" id="scr-list">
+  <div class="topbar">
+    <button class="back-btn" id="list-back"><img src="img/2b05.png" class="ic-m" alt=""></button>
+    <h2>اختار سورة</h2>
+    <div class="topbar-stars"><img src="img/2b50.png" class="ic-s" alt=""> <span id="list-stars">0</span></div>
+  </div>
+  <div class="surah-list" id="surah-list"></div>
+</div>
+
+<!-- ===================== MEMORIZE ===================== -->
+<div class="screen hid" id="scr-mem">
+  <div class="topbar mem-topbar">
+    <button class="back-btn" id="mem-back"><img src="img/2b05.png" class="ic-m" alt=""></button>
+    <h2 id="mem-surah-name">سورة</h2>
+    <div class="topbar-stars"><img src="img/2b50.png" class="ic-s" alt=""> <span id="mem-stars">0</span></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="mem-progress"></div></div>
+    <div class="progress-txt" id="mem-progress-txt">الآية 1 من 7</div>
+  </div>
+
+  <div class="basmala-head" id="basmala-head">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+  <div class="ayah-card" id="ayah-card">
+    <div class="ayah-badge" id="ayah-badge">الآية 1</div>
+    <div class="ayah-text" id="ayah-text">...</div>
+  </div>
+
+  <section class="web-listening" aria-labelledby="web-listening-title">
+    <h3 id="web-listening-title">اسمع السورة كاملة</h3>
+    <p>المنشاوي · المصحف المعلّم · الصوت يحتاج إنترنت</p>
+    <audio id="surah-audio" controls preload="none" aria-label="استماع للسورة كاملة"></audio>
+    <p id="audio-error" class="hid" role="status">الصوت ما اشتغلش. اتأكد من الإنترنت. <button id="audio-retry" type="button">جرّب تاني</button></p>
+    <a href="https://www.mp3quran.net/ar/minsh_molm">مصدر التلاوة: MP3Quran</a>
+  </section>
+
+  <div class="mem-controls">
+    <button class="ctrl-btn done" id="btn-done">
+      <img src="img/2705.png" class="ic-l" alt="">
+      <span>حفظتها!</span>
+    </button>
+  </div>
+
+  <!-- celebration overlay -->
+  <div class="celebrate hid" id="celebrate">
+    <div class="celebrate-box">
+      <img src="img/1f389.png" class="party" alt="">
+      <div class="celebrate-title">ما شاء الله!</div>
+      <div class="celebrate-sub" id="celebrate-sub">حفظت السورة كلها!</div>
+      <div class="celebrate-stars" id="celebrate-stars"></div>
+      <button class="celebrate-btn" id="celebrate-ok">يلا نكمل!</button>
+    </div>
+  </div>
+
+  <!-- star fly overlay -->
+  <div class="star-fly hid" id="star-fly"><img src="img/1f31f.png" alt=""><div>+1</div></div>
+</div>
+
+<script src="data/surahs.js"></script>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
