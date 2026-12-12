@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>براعم نور</title>
 <meta name="theme-color" content="#FFE9A8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="براعم نور">
@@ -11,6 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
+<title>براعم نور</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -58,9 +58,10 @@
     </button>
   </div>
 
-  <footer class="home-foot">براعم نور · مجاني للأطفال <img src="img/1f49b.png" class="ic-xs" alt="">
+  <div class="audio-credit">التلاوة: الشيخ محمد صديق المنشاوي «المصحف المعلّم» — بموافقة <bdi>MP3Quran</bdi></div>
+  <footer class="home-foot">براعم نور <span id="app-version"></span> · مجاني للأطفال <img src="img/1f49b.png" class="ic-xs" alt="">
     <details id="install-guide"><summary>تثبيت على الآيفون</summary><p>افتح الصفحة في سفاري، واضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية». لو ظهر «فتح كتطبيق ويب» فعّله واضغط «إضافة».</p></details>
-    <details><summary>المصادر والحقوق</summary><p>نص القرآن: <a href="https://tanzil.net/">مشروع تنزيل</a> (<a href="licenses/tanzil.txt">الترخيص</a>). الأيقونات: <a href="https://twemoji.twitter.com/">Twemoji</a> (<a href="licenses/twemoji.txt">CC BY 4.0</a>). الخطوط: <a href="licenses/baloo.txt">Baloo Bhaijaan 2</a> و<a href="licenses/amiri.txt">Amiri Quran</a>.</p></details>
+    <details><summary>المصادر والحقوق</summary><p>نص القرآن: <a href="https://tanzil.net/">مشروع تنزيل</a> (<a href="licenses/tanzil.txt">الترخيص</a>). التلاوة: الشيخ محمد صديق المنشاوي «المصحف المعلّم» من <a href="https://www.mp3quran.net/ar/minsh_molm">MP3Quran</a>، مستخدمة بموافقة رسمية منهم لتطبيق براعم نور المجاني. الأيقونات: <a href="https://twemoji.twitter.com/">Twemoji</a> (<a href="licenses/twemoji.txt">CC BY 4.0</a>). الخطوط: <a href="licenses/baloo.txt">Baloo Bhaijaan 2</a> و<a href="licenses/amiri.txt">Amiri Quran</a>.</p></details>
   </footer>
 </div>
 
@@ -94,6 +95,28 @@
     <div class="ayah-text" id="ayah-text">...</div>
   </div>
 
+  <div class="listen-dots" id="listen-dots">
+    <span class="dots-label">اسمع وكرر:</span>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+  </div>
+  <p id="ayah-audio-error" class="hid" role="status">الصوت محتاج إنترنت. اتأكد من الاتصال وجرّب تاني.</p>
+
+
+  <div class="mem-controls">
+    <button class="ctrl-btn listen" id="btn-listen">
+      <img src="img/1f442.png" class="ic-l" alt="">
+      <span>اسمع</span>
+    </button>
+    <button class="ctrl-btn again" id="btn-again">
+      <img src="img/1f501.png" class="ic-l" alt="">
+      <span>كمان مرة</span>
+    </button>
+    <button class="ctrl-btn done" id="btn-done">
+      <img src="img/2705.png" class="ic-l" alt="">
+      <span>حفظتها!</span>
+    </button>
+  </div>
+
   <section class="web-listening" aria-labelledby="web-listening-title">
     <h3 id="web-listening-title">اسمع السورة كاملة</h3>
     <p>المنشاوي · المصحف المعلّم · الصوت يحتاج إنترنت</p>
@@ -101,13 +124,6 @@
     <p id="audio-error" class="hid" role="status">الصوت ما اشتغلش. اتأكد من الإنترنت. <button id="audio-retry" type="button">جرّب تاني</button></p>
     <a href="https://www.mp3quran.net/ar/minsh_molm">مصدر التلاوة: MP3Quran</a>
   </section>
-
-  <div class="mem-controls">
-    <button class="ctrl-btn done" id="btn-done">
-      <img src="img/2705.png" class="ic-l" alt="">
-      <span>حفظتها!</span>
-    </button>
-  </div>
 
   <!-- celebration overlay -->
   <div class="celebrate hid" id="celebrate">

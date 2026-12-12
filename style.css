@@ -90,6 +90,7 @@ button { font-family:'Baloo Bhaijaan 2', 'Cairo', sans-serif; border:none; curso
   border-radius:999px; padding:6px 20px; box-shadow:0 3px 0 rgba(0,0,0,.15);
 }
 .home-foot { position:absolute; bottom:8px; right:0; left:0; text-align:center; color:#7a4d12; font-size:14px; font-weight:700; }
+.audio-credit { text-align:center; color:#7a4d12; font-size:12px; font-weight:700; margin:-22px 10px 34px; opacity:.9; }
 
 /* ---------- topbar ---------- */
 .topbar { display:flex; align-items:center; gap:12px; margin-top:14px; margin-bottom:18px; }
@@ -221,7 +222,7 @@ button { font-family:'Baloo Bhaijaan 2', 'Cairo', sans-serif; border:none; curso
 .web-listening audio { display:block; width:100%; margin:8px auto; }
 .web-listening a, .home-foot a { color:#624000; }
 #audio-retry { color:#624000; font-weight:800; text-decoration:underline; font-size:inherit; min-height:44px; }
+#ayah-audio-error { text-align:center; color:#B35100; font-weight:800; font-size:14px; margin:6px 0 0; }
 .home-foot details { margin:8px auto; max-width:460px; }
 .home-foot summary { cursor:pointer; }
 .home-foot details p { line-height:1.5; }
-.mem-controls .done { width:min(100%, 400px); margin-inline:auto; }
